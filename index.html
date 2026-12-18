@@ -25,23 +25,31 @@
 <div id="wait"><img src="icon-192.png" alt=""><div>AROGYA</div></div>
 <iframe id="app" title="Arogya" allow="clipboard-read; clipboard-write; camera; microphone; geolocation; fullscreen"></iframe>
 <script>
-  // The Arogya website (Apps Script web app): the same link everyone uses. Change only this line if the link ever changes.
-  var SITE = 'https://script.google.com/a/macros/sadhguru.org/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
-  var URL_NOW = SITE + (location.search || '');   // keeps ?spid=... links working
+  // Computers: the plain link inside the app window (this is the one that opened on the laptop)
+  var SITE = 'https://script.google.com/macros/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
+  // Phones: Google won't show the website inside another page, so the phone app opens the usual sadhguru.org link itself
+  var PHONE_SITE = 'https://script.google.com/a/macros/sadhguru.org/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
+  var Q = location.search || '';   // keeps ?spid=... links working
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
-  // Phones: Google refuses to open the website inside another page there ("Sorry, unable to open the file"),
-  // so the app opens the website itself, in the app window.
-  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
-    location.replace(URL_NOW);
+  var phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
+  var installed = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (phone) {
+    document.getElementById('app').style.display = 'none';
+    if (installed) location.replace(PHONE_SITE + Q);
+    else {
+      // still in the browser: stay on this page so the phone can install the app
+      document.getElementById('wait').innerHTML = '<img src="icon-192.png" alt=""><div>AROGYA</div>' +
+        '<p style="letter-spacing:0;font-family:system-ui,sans-serif;color:#4a5a52;text-align:center;max-width:300px;line-height:1.5">To install: tap the browser menu (\u22EE) and choose <b>Add to Home screen</b> or <b>Install app</b>.</p>' +
+        '<a href="' + PHONE_SITE + Q + '" style="letter-spacing:0;font-family:system-ui,sans-serif;background:#1f4a3a;color:#fff;padding:12px 22px;border-radius:12px;text-decoration:none;font-weight:600">Open Arogya now</a>';
+    }
   } else {
-    // Computers: the website sits inside the app window
     var f = document.getElementById('app');
     f.onload = function () { document.getElementById('wait').className = 'gone'; };
-    f.src = URL_NOW;
+    f.src = SITE + Q;
     // the website asks for a reload (new version ready): reload it here, inside the app
     window.addEventListener('message', function (e) {
       if (!/(^|\.)google(usercontent)?\.com$/.test(String(e.origin).replace(/^https?:\/\//, ''))) return;
-      if (e.data && e.data.arogya === 'reload') { document.getElementById('wait').className = ''; f.src = URL_NOW; }
+      if (e.data && e.data.arogya === 'reload') { document.getElementById('wait').className = ''; f.src = SITE + Q; }
     });
   }
 </script>
