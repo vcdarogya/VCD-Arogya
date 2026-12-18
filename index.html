@@ -25,12 +25,25 @@
 <div id="wait"><img src="icon-192.png" alt=""><div>AROGYA</div></div>
 <iframe id="app" title="Arogya" allow="clipboard-read; clipboard-write; camera; microphone; geolocation; fullscreen"></iframe>
 <script>
-  // The Arogya website (Apps Script web app). Change only this line if the link ever changes.
-  var SITE = 'https://script.google.com/macros/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
-  var f = document.getElementById('app');
-  f.onload = function () { document.getElementById('wait').className = 'gone'; };
-  f.src = SITE + (location.search || '');   // keeps ?spid=... links working
+  // The Arogya website (Apps Script web app): the same link everyone uses. Change only this line if the link ever changes.
+  var SITE = 'https://script.google.com/a/macros/sadhguru.org/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
+  var URL_NOW = SITE + (location.search || '');   // keeps ?spid=... links working
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+  // Phones: Google refuses to open the website inside another page there ("Sorry, unable to open the file"),
+  // so the app opens the website itself, in the app window.
+  if (/Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)) {
+    location.replace(URL_NOW);
+  } else {
+    // Computers: the website sits inside the app window
+    var f = document.getElementById('app');
+    f.onload = function () { document.getElementById('wait').className = 'gone'; };
+    f.src = URL_NOW;
+    // the website asks for a reload (new version ready): reload it here, inside the app
+    window.addEventListener('message', function (e) {
+      if (!/(^|\.)google(usercontent)?\.com$/.test(String(e.origin).replace(/^https?:\/\//, ''))) return;
+      if (e.data && e.data.arogya === 'reload') { document.getElementById('wait').className = ''; f.src = URL_NOW; }
+    });
+  }
 </script>
 </body>
 </html>
