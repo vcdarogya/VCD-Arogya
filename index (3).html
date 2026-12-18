@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Arogya</title>
+<meta name="theme-color" content="#1f4a3a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arogya">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+  html, body { margin: 0; height: 100%; background: #ecebe6; overflow: hidden; }
+  #app { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; }
+  #wait { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+          gap: 14px; font-family: Georgia, serif; color: #1f4a3a; letter-spacing: 3px; transition: opacity .4s; }
+  #wait img { width: 88px; height: 88px; border-radius: 20px; }
+  #wait.gone { opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body>
+<div id="wait"><img src="icon-192.png" alt=""><div>AROGYA</div></div>
+<iframe id="app" title="Arogya" allow="clipboard-read; clipboard-write; camera; microphone; geolocation; fullscreen"></iframe>
+<script>
+  // The Arogya website (Apps Script web app). Change only this line if the link ever changes.
+  var SITE = 'https://script.google.com/macros/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
+  var f = document.getElementById('app');
+  f.onload = function () { document.getElementById('wait').className = 'gone'; };
+  f.src = SITE + (location.search || '');   // keeps ?spid=... links working
+  // the website asks for a reload (new version ready): reload it here, inside the app
+  window.addEventListener('message', function (e) {
+    if (!/(^|\.)google(usercontent)?\.com$/.test(String(e.origin).replace(/^https?:\/\//, ''))) return;
+    if (e.data && e.data.arogya === 'reload') { document.getElementById('wait').className = ''; f.src = SITE + (location.search || ''); }
+  });
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
+</script>
+</body>
+</html>
