@@ -26,9 +26,9 @@
 <iframe id="app" title="Arogya" allow="clipboard-read; clipboard-write; camera; microphone; geolocation; fullscreen"></iframe>
 <script>
   // Computers: the plain link inside the app window (this is the one that opened on the laptop)
-  var SITE = 'https://script.google.com/macros/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
+  var SITE = 'https://script.google.com/macros/s/AKfycbzEO2YyP7ZdoGqHPOAIxmZUnCiQHLfwTzxdqJO7CcQW63IXHM65025PtORjA49GrJxa/exec';
   // Phones: Google won't show the website inside another page, so the phone app opens the usual sadhguru.org link itself
-  var PHONE_SITE = 'https://script.google.com/a/macros/sadhguru.org/s/AKfycbx-d9EEj4e6kITlX99HzxunWt1_aBippwi3JshkTVr4SccziesXGyYQhUKl8oAWEk6f/exec';
+  var PHONE_SITE = 'https://script.google.com/a/sadhguru.org/macros/s/AKfycbzEO2YyP7ZdoGqHPOAIxmZUnCiQHLfwTzxdqJO7CcQW63IXHM65025PtORjA49GrJxa/exec';
   var Q = location.search || '';   // keeps ?spid=... links working
   if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(function () {});
   var phone = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent);
